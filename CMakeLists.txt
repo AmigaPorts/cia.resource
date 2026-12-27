@@ -7,8 +7,8 @@ set(CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include(CPM-init)
 get_verstring(VERSTRING)
 
-if(NOT TARGET interrupt)
-    CPMGetPackage(interrupt.library)
+if(NOT TARGET apic)
+    CPMGetPackage(apic.intc)
 endif()
 
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
@@ -30,7 +30,7 @@ target_link_options(cia.resource PRIVATE -nostdlib -nostartfiles -s
     "-Wl,-T${CMAKE_CURRENT_SOURCE_DIR}/ldscript.lds"
     "-Wl,-Map,${CMAKE_CURRENT_BINARY_DIR}/cia.resource.map")
 
-target_link_libraries(cia.resource PRIVATE interrupt)
+target_link_libraries(cia.resource PRIVATE apic)
 
 check_rom(cia.resource cia.resource)
 bin_to_header(cia.resource)

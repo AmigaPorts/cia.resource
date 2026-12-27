@@ -10,8 +10,8 @@
 #define __NOLIBBASE__
 #define EXEC_BASE_NAME (*(struct ExecBase**)4UL)
 #include <proto/exec.h>
-#define INTERRUPT_BASE_NAME (base->interrupt_library)
-#include <proto/interrupt.h>
+#define APIC_BASE_NAME (base->interrupt_library)
+#include <proto/apic.h>
 
 struct CiaVector {
     struct Interrupt* owner;
@@ -301,7 +301,7 @@ static APTR resourceInit(ULONG seglist asm("a0"), struct ExecBase* exec_base asm
         goto done;
     }
 
-    struct Library* library = OpenLibrary("interrupt.library", 1);
+    struct Library* library = OpenLibrary("apic.intc", 1);
 
     if (!library) {
         goto done;

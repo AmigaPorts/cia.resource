@@ -3,7 +3,7 @@
 AmigaOS CIA interrupt resources for Emu68 on PCs. The extension ROM loads
 `cia.resource`, which registers `ciaa.resource` and `ciab.resource`. Each
 provides AddICRVector, RemICRVector, AbleICR and SetICR. Interrupt delivery
-uses the public `interrupt.library` API.
+uses the PC notification API in `apic.intc`.
 
 ## Building
 
